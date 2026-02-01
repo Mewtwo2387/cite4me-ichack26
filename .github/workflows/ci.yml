@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+jobs:
+  lint:
+    name: Run linter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: cite4me-react/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd cite4me-react
+          npm ci
+
+      - name: Run ESLint
+        run: |
+          cd cite4me-react
+          npm run lint
+
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: cite4me-react/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd cite4me-react
+          npm ci
+
+      - name: Run tests
+        run: |
+          cd cite4me-react
+          npm run test
